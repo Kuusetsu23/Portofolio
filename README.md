@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Moh Fiqhi - Portfolio Website
+
+A modern portfolio website built with Next.js 16, React 19, and Tailwind CSS.
+
+## Features
+
+- Responsive design
+- Dark/Light mode (via Tailwind and system preference)
+- Sections: Hero, About, Skills, Projects, Contact
+- Easy content editing via `src/data/portfolio.ts`
+- Project cards with GitHub links
+- Smooth animations with Framer Motion
+- Icons from React Icons
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js (v18+ recommended)
+- npm or yarn
+
+### Installation
+
+1. Clone the repository (if applicable)
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+### Development
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Building for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To create a production build:
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+To preview the production build locally:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Editing Content
 
-## Deploy on Vercel
+All site content (name, role, about, skills, projects, contacts) is centralized in:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`src/data/portfolio.ts`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Edit this file to update your information. Remember to:
+
+- Replace placeholder email (`your-email@example.com`) with your real email
+- Update LinkedIn and TryHackMe URLs
+- Optionally add a resume URL
+- Add/remove/projects as needed
+
+### Deploying
+
+The output of `npm run build` is a static Next.js app that can be deployed to:
+
+- Vercel (recommended, zero-config)
+- Netlify
+- GitHub Pages
+- Any static hosting provider
+
+## Project Structure
+
+```
+src/
+├── app/                 # Next.js app router (pages, layout)
+├── components/          # Reusable components (Hero, Navbar, etc.)
+├── data/                # Centralized data (portfolio.ts)
+├── lib/                 # Utility files (icons)
+└── globals.css          # Tailwind base styles
+```
+
+## Customization
+
+- Styling: Tailwind CSS configuration is in `tailwind.config.js` (if needed)
+- Colors: Skill icon colors are defined in `src/data/portfolio.ts`
+- Layout: Modify components in `src/components/` to change section layouts
+
+## Credits
+
+Built with [Next.js](https://nextjs.org), [React](https://reactjs.org), [Tailwind CSS](https://tailwindcss.com), [Framer Motion](https://www.framer.com/motion/), and [React Icons](https://react-icons.github.io/react-icons/).
+
+---
+
+*Portfolio website for Moh Fiqhi - Fullstack Developer specializing in AR/VR & Interactive Tech.*
