@@ -60,12 +60,8 @@ export default function Contact() {
 
         {/* Footer */}
         <div className="mt-24 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <span className="text-xs text-zinc-600">
-            {new Date().getFullYear()} Moh Fiqhi
-          </span>
-          <span className="text-xs text-zinc-600">
-            Dibuat dengan Next.js
-          </span>
+          <span className="text-xs text-zinc-600">2026 Moh Fiqhi</span>
+          <span className="text-xs text-zinc-600">Dibuat dengan Next.js</span>
         </div>
       </div>
     </section>
