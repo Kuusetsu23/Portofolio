@@ -1,85 +1,70 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { HiMenu, HiX } from "react-icons/hi";
-import { navLinks, profile } from "@/data/portfolio";
+import { FiMenu, FiX } from "react-icons/fi";
+import { navLinks } from "@/data/portfolio";
+
+const ease = [0.16, 1, 0.3, 1] as const;
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <motion.header
-      initial={{ y: -80 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-[#0a0a0f]/80 backdrop-blur-md border-b border-white/5 py-3"
-          : "py-5"
-      }`}
-    >
-      <nav className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        <a href="#home" className="font-bold text-lg tracking-tight">
-          <span className="gradient-text">{profile.name.split(" ")[0]}</span>
-          <span className="text-white/40">.dev</span>
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0b]/80 backdrop-blur-md border-b border-white/5">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 h-14 flex items-center justify-between">
+        <a href="#home" className="text-sm font-semibold text-zinc-200">
+          MF
         </a>
 
         {/* Desktop */}
-        <ul className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="text-sm text-white/70 hover:text-white transition-colors relative group"
-              >
-                {link.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-indigo-400 to-purple-400 group-hover:w-full transition-all duration-300" />
-              </a>
-            </li>
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
+            >
+              {link.label}
+            </a>
           ))}
-        </ul>
+        </div>
 
         {/* Mobile toggle */}
         <button
-          className="md:hidden text-2xl text-white/80"
           onClick={() => setOpen(!open)}
+          className="md:hidden w-8 h-8 flex items-center justify-center text-zinc-400"
           aria-label="Toggle menu"
         >
-          {open ? <HiX /> : <HiMenu />}
+          {open ? <FiX className="text-base" /> : <FiMenu className="text-base" />}
         </button>
-      </nav>
+      </div>
 
       {/* Mobile menu */}
       <AnimatePresence>
         {open && (
-          <motion.ul
+          <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden overflow-hidden bg-[#0a0a0f]/95 backdrop-blur-md border-t border-white/5 mt-3"
+            transition={{ duration: 0.2, ease }}
+            className="md:hidden border-t border-white/5 bg-[#0a0a0b]/95 backdrop-blur-md"
           >
-            {navLinks.map((link) => (
-              <li key={link.href} className="border-b border-white/5 last:border-0">
+            <div className="px-6 py-4 flex flex-col gap-3">
+              {navLinks.map((link) => (
                 <a
+                  key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block px-6 py-4 text-white/70 hover:text-white hover:bg-white/5 transition-colors"
+                  className="text-sm text-zinc-400 hover:text-zinc-200 transition-colors"
                 >
                   {link.label}
                 </a>
-              </li>
-            ))}
-          </motion.ul>
+              ))}
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </nav>
   );
 }

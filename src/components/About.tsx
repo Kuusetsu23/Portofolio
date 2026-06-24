@@ -4,88 +4,118 @@ import { motion } from "framer-motion";
 import { profile, skillGroups } from "@/data/portfolio";
 import { iconMap } from "@/lib/icons";
 
+const ease = [0.16, 1, 0.3, 1] as const;
+
 export default function About() {
   return (
-    <section id="about" className="relative py-24 px-6">
-      <div className="max-w-5xl mx-auto">
-        <SectionHeading kicker="01 — Tentang Saya" title="Siapa Saya" />
-
-        <div className="grid md:grid-cols-5 gap-10 items-start">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="md:col-span-3 space-y-4"
+    <section id="about" className="py-24 lg:py-32 px-6 lg:px-12">
+      <div className="max-w-7xl mx-auto">
+        {/* About */}
+        <div className="mb-24 lg:mb-32">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5, ease }}
+            className="text-3xl sm:text-4xl font-bold tracking-tight mb-10"
           >
-            {profile.about.map((para, i) => (
-              <p key={i} className="text-white/70 leading-relaxed">
-                {para}
-              </p>
-            ))}
-          </motion.div>
+            Tentang Saya
+          </motion.h2>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="md:col-span-2 p-6 rounded-2xl border border-white/10 bg-white/[0.02]"
-          >
-            <h3 className="font-semibold text-white mb-4">Info Singkat</h3>
-            <ul className="space-y-3 text-sm">
-              <li className="flex justify-between">
-                <span className="text-white/40">Nama</span>
-                <span className="text-white/80">{profile.name}</span>
-              </li>
-              <li className="flex justify-between">
-                <span className="text-white/40">Role</span>
-                <span className="text-white/80">{profile.role}</span>
-              </li>
-              <li className="flex justify-between">
-                <span className="text-white/40">Fokus</span>
-                <span className="text-white/80">{profile.specialty}</span>
-              </li>
-              <li className="flex justify-between">
-                <span className="text-white/40">Lokasi</span>
-                <span className="text-white/80">{profile.location}</span>
-              </li>
-              <li className="flex justify-between">
-                <span className="text-white/40">Status</span>
-                <span className="text-green-400">Open to Work</span>
-              </li>
-            </ul>
-          </motion.div>
+          <div className="grid lg:grid-cols-5 gap-10 lg:gap-16 items-start">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, ease, delay: 0.1 }}
+              className="lg:col-span-3 space-y-4"
+            >
+              {profile.about.map((para, i) => (
+                <p key={i} className="text-sm md:text-base text-zinc-400 leading-relaxed">
+                  {para}
+                </p>
+              ))}
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, ease, delay: 0.2 }}
+              className="lg:col-span-2 card rounded-lg p-5"
+            >
+              <h3 className="text-sm font-semibold text-zinc-300 mb-4">Info</h3>
+              <ul>
+                {[
+                  { label: "Nama", value: profile.name },
+                  { label: "Role", value: profile.role },
+                  { label: "Fokus", value: profile.specialty },
+                  { label: "Lokasi", value: profile.location },
+                ].map((item, i) => (
+                  <li
+                    key={item.label}
+                    className="flex justify-between items-center py-2.5 border-b border-white/5 last:border-0"
+                  >
+                    <span className="text-xs text-zinc-500">{item.label}</span>
+                    <span className="text-xs text-zinc-300 font-medium">{item.value}</span>
+                  </li>
+                ))}
+                <li className="flex justify-between items-center py-2.5">
+                  <span className="text-xs text-zinc-500">Status</span>
+                  <span className="flex items-center gap-2 text-xs text-emerald-400 font-medium">
+                    <span className="status-dot" />
+                    Open to Work
+                  </span>
+                </li>
+              </ul>
+            </motion.div>
+          </div>
         </div>
 
-        {/* SKILLS */}
-        <div id="skills" className="mt-24 scroll-mt-24">
-          <SectionHeading kicker="02 — Keahlian" title="Tech Stack & Skills" />
+        {/* Skills */}
+        <div id="skills" className="scroll-mt-24">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5, ease }}
+            className="text-3xl sm:text-4xl font-bold tracking-tight mb-4"
+          >
+            Tech Stack
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, ease, delay: 0.1 }}
+            className="text-sm text-zinc-500 mb-10 max-w-md"
+          >
+            Teknologi yang saya gunakan untuk membangun produk digital.
+          </motion.p>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {skillGroups.map((group, gi) => (
               <motion.div
                 key={group.category}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: gi * 0.1 }}
-                className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-indigo-500/30 transition-colors"
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.4, ease, delay: gi * 0.06 }}
+                className="card rounded-lg p-4"
               >
-                <h4 className="text-sm font-semibold text-indigo-300 mb-4">
+                <h4 className="text-xs font-mono text-zinc-500 mb-3">
                   {group.category}
                 </h4>
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-1.5">
                   {group.skills.map((skill) => {
                     const Icon = iconMap[skill.icon];
                     return (
                       <div
                         key={skill.name}
-                        className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 text-sm text-white/80 hover:bg-white/10 transition-colors"
-                        title={skill.name}
+                        className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/[0.03] border border-white/5 text-xs text-zinc-400"
                       >
                         {Icon && (
-                          <Icon style={{ color: skill.color }} className="text-base" />
+                          <Icon style={{ color: skill.color }} className="text-xs" />
                         )}
                         {skill.name}
                       </div>
@@ -98,20 +128,5 @@ export default function About() {
         </div>
       </div>
     </section>
-  );
-}
-
-function SectionHeading({ kicker, title }: { kicker: string; title: string }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-      className="mb-10"
-    >
-      <p className="text-sm font-mono text-indigo-400 mb-2">{kicker}</p>
-      <h2 className="text-3xl md:text-4xl font-bold text-white">{title}</h2>
-    </motion.div>
   );
 }
